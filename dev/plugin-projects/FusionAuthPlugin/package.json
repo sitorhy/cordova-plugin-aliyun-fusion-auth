@@ -1,0 +1,14 @@
+{
+  "name": "@sitorhy/cordova-plugin-aliyun-fusion-auth",
+  "version": "1.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Cordova plugin for Aliyun Fusion Auth (一键登录/号码认证)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

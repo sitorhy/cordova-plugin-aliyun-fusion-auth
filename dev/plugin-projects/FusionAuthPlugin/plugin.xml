@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<plugin id="@sitorhy/cordova-plugin-aliyun-fusion-auth" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>FusionAuthPlugin</name>
+    <js-module name="FusionAuthPlugin" src="www/FusionAuthPlugin.js">
+        <clobbers target="cordova.plugins.FusionAuthPlugin"/>
+    </js-module>
+    <platform name="android">
+        <config-file parent="/*" target="res/xml/config.xml">
+            <feature name="FusionAuthPlugin">
+                <param name="android-package" value="io.fusionauth.cordova.FusionAuthPlugin"/>
+            </feature>
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/*">
+            <uses-permission android:name="android.permission.INTERNET" />
+            <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+            <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+            <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+
+            <activity android:name="com.alicom.fusion.auth.numberauth.FusionNumberAuthActivity" android:exported="false" android:configChanges="orientation|keyboardHidden|screenSize" android:screenOrientation="behind" android:theme="@style/NumberAuthTheme" />
+
+            <activity android:name="com.alicom.fusion.auth.smsauth.FusionSmsActivity" android:exported="false" android:configChanges="orientation|keyboardHidden|screenSize" android:screenOrientation="behind" />
+
+            <activity android:name="com.alicom.fusion.auth.graphauth.FusionGraphAuthActivity" android:exported="false" android:configChanges="orientation|keyboardHidden|screenSize" android:screenOrientation="behind"/>
+
+            <activity android:name="com.alicom.fusion.auth.upsms.AlicomFusionUpSmsActivity" android:exported="false" android:configChanges="orientation|keyboardHidden|screenSize" android:screenOrientation="behind" />
+
+            <activity android:name="com.mobile.auth.gatewayauth.LoginAuthActivity" android:configChanges="orientation|keyboardHidden|screenSize" android:exported="false" android:launchMode="singleTop" android:screenOrientation="behind" android:theme="@style/authsdk_activity_dialog" />
+
+            <activity android:name="com.mobile.auth.gatewayauth.PrivacyDialogActivity" android:configChanges="orientation|keyboardHidden|screenSize" android:exported="false" android:launchMode="singleTop" android:screenOrientation="behind" android:theme="@style/authsdk_activity_dialog" />
+
+            <activity android:name="io.fusionauth.cordova.CustomWebViewActivity" android:exported="false" android:theme="@style/Theme.AppCompat.Light.NoActionBar" android:configChanges="orientation|keyboardHidden|screenSize|uiMode|fontScale" android:screenOrientation="sensorPortrait">
+                <intent-filter>
+                    <action android:name="com.fusion.auth"/>
+                    <category android:name="android.intent.category.DEFAULT"/>
+                </intent-filter>
+            </activity>
+
+        </config-file>
+
+        <lib-file src="src/android/libs/fusionauth-1.2.15-online-release-mod.aar" />
+
+        <framework src="src/android/libs/umeng-asm" custom="true" />
+        <framework src="src/android/libs/umeng-common" custom="true" />
+
+        <framework src="src/android/build-extras.gradle" custom="true" type="gradleReference" />
+
+        <!-- 协议页布局：修改 src/res/layout/activity_custom_web.xml 即可自定义样式 -->
+        <resource-file src="src/res/layout/activity_custom_web.xml" target="res/layout/activity_custom_web.xml" />
+        <!-- 协议页 Toolbar 返回箭头 -->
+        <resource-file src="src/res/drawable/ic_arrow_back.xml" target="res/drawable/ic_arrow_back.xml" />
+        <!-- 授权页关闭按钮（由 关闭按钮.svg 转出，替掉旧的 fusion_action_close.png） -->
+        <resource-file src="src/res/drawable/ic_fusion_close.xml" target="res/drawable/ic_fusion_close.xml" />
+        <resource-file src="src/res/layout/fusion_action.xml" target="res/layout/fusion_action.xml" />
+        <!-- 号码上方品牌 logo（SDK 自带 logo 接口在弹窗模式下不生效，改为注入布局） -->
+        <resource-file src="src/res/layout/fusion_auth_logo.xml" target="res/layout/fusion_auth_logo.xml" />
+        <!-- 认证页无窗口动画样式（取消弹窗滑入过渡） -->
+        <resource-file src="src/res/values/fusion_auth_style.xml" target="res/values/fusion_auth_style.xml" />
+        <!-- 一键登录按钮胶囊背景（主蓝，阴影由 elevation 绘制） -->
+        <resource-file src="src/res/drawable/fusion_log_btn_bg.xml" target="res/drawable/fusion_log_btn_bg.xml" />
+        <!-- 授权页背景（占位渐变，设计出图后换 bitmap） -->
+        <resource-file src="src/res/drawable/fusion_auth_page_bg.xml" target="res/drawable/fusion_auth_page_bg.xml" />
+        <!-- 隐私协议二次弹窗主按钮：主蓝胶囊 -->
+        <resource-file src="src/res/drawable/fusion_privacy_btn_primary.xml" target="res/drawable/fusion_privacy_btn_primary.xml" />
+        <!-- 授权页号码上方的品牌 logo，nodpi 避免被按密度缩放 -->
+        <resource-file src="src/res/drawable-nodpi/fusion_app_logo.png" target="res/drawable-nodpi/fusion_app_logo.png" />
+
+        <config-file parent="/*" target="AndroidManifest.xml"></config-file>
+        <source-file src="src/android/FusionAuthPlugin.java"
+                     target-dir="src/io/fusionauth/cordova"/>
+        <source-file src="src/android/CustomWebViewActivity.java"
+                     target-dir="src/io/fusionauth/cordova"/>
+        <source-file src="src/android/ResourceUtils.java"
+                     target-dir="src/io/fusionauth/cordova"/>
+    </platform>
+
+    <platform name="ios">
+        <config-file parent="/*" target="config.xml">
+            <feature name="FusionAuthPlugin">
+                <param name="ios-package" value="FusionAuthPlugin" />
+            </feature>
+        </config-file>
+
+        <!-- 插件原生桥接源码 -->
+        <header-file src="src/ios/AlicomFusionBaseViewController.h" />
+        <source-file src="src/ios/AlicomFusionBaseViewController.m" />
+        <header-file src="src/ios/AlicomFusionWebViewController.h" />
+        <source-file src="src/ios/AlicomFusionWebViewController.m" />
+        <source-file src="src/ios/FusionAuthPlugin.m" />
+
+        <!-- 融合认证 SDK：xcframework 形态。经校验内部二进制为 MH_DYLIB（动态库），需 Embed & Sign；
+             真机/Archive 时 Xcode 只嵌入 ios-arm64 slice，模拟器 slice 自动不进包，无需手动剥离架构。 -->
+        <framework src="src/ios/SDK/xcframework/AlicomFusionAuth.xcframework" custom="true" embed="true" />
+
+        <!-- SDK 依赖的系统框架（其余系统库由 dylib 间接加载，无需重复声明） -->
+        <framework src="Network.framework" />
+
+        <!-- SDK 运行所需的资源 bundle -->
+        <resource-file src="src/ios/SDK/framework/ATAuthSDK.bundle" />
+        <resource-file src="src/ios/SDK/framework/AlicomCaptcha4.bundle" />
+        <!-- 授权页品牌 logo，与 Android 的 fusion_app_logo.png 同一张图 -->
+        <resource-file src="src/ios/fusion_app_logo.png" />
+
+        <!-- 项目未使用 UMeng，故不引入 UMCommon/UMDevice；SDK 内部对友盟为运行期软调用（NSClassFromString），缺失不影响主流程。 -->
+
+        <!-- Build Settings: Other Linker Flags 增加 -ObjC -->
+        <preference name="OTHER_LDFLAGS" default="-ObjC" />
+
+        <!-- Info.plist 配置 -->
+        <config-file parent="NSLocalNetworkUsageDescription" target="*-Info.plist">
+            <string>我们需要访问局域网服务器以进行开发调试。</string>
+        </config-file>
+        <config-file parent="NSAppTransportSecurity" target="*-Info.plist">
+            <dict>
+                <key>NSAllowsArbitraryLoads</key>
+                <true/>
+            </dict>
+        </config-file>
+    </platform>
+</plugin>

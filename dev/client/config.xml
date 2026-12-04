@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.example.app" version="1.0.0" xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0" xmlns:android="http://schemas.android.com/apk/res/android">
+    <name>HelloWorld</name>
+    <description>
+        A sample Apache Cordova application that responds to the deviceready event.
+    </description>
+    <author email="dev@cordova.apache.org" href="https://cordova.apache.org">
+        Apache Cordova Team
+    </author>
+    <!-- 真机联调需要替换为局域网地址 -->
+    <content src="http://127.0.0.1:7114"/>
+
+    <allow-navigation href="http://*/*"/>
+    <allow-navigation href="https://*/*"/>
+
+    <allow-intent href="http://*/*"/>
+    <allow-intent href="https://*/*"/>
+
+    <!-- 应用标识从本地 app-ids.local.json 注入，见 dev/client/README.md -->
+    <hook type="after_prepare" src="hooks/inject-app-ids.js"/>
+
+    <platform name="android">
+        <!-- 允许 http 协议 -->
+        <resource-file src="res/xml/network_security_config.xml"
+                       target="app/src/main/res/xml/network_security_config.xml"/>
+
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:networkSecurityConfig="@xml/network_security_config"/>
+        </edit-config>
+
+        <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
+            <application android:theme="@style/Theme.AppCompat.NoActionBar"/>
+        </edit-config>
+    </platform>
+</widget>

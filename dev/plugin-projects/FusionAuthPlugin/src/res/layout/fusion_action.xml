@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <!--标题区域 可以在此添加关闭按钮调用  mAlicomFusionBusiness.destory(); -->
+    <ImageView
+        android:id="@+id/tv_close"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="关闭"
+        android:src="@drawable/ic_fusion_close"
+        android:layout_gravity="end"
+        android:layout_margin="10dp"
+        app:srcCompat="@drawable/ic_fusion_close"
+    />
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  协议展示页（用户协议 / 个人信息保护政策）。
+  由 FusionAuthPlugin.openProtocolPage() 在收到 SDK 的 onAuthEvent 后启动。
+  Toolbar 用主色 #4152FF，白字白箭头。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white"
+    android:orientation="vertical">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#FF4152FF"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:subtitleTextColor="@android:color/white"
+        app:titleTextColor="@android:color/white" />
+
+    <!-- 0dp + weight：在垂直 LinearLayout 里吃掉 Toolbar 之外的全部高度 -->
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

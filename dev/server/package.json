@@ -1,0 +1,24 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "description": "融合认证客户端完成初始化操作后，由开发者服务器发起调用此接口，获取鉴权Token。获取到的鉴权Token用于传入SDK进行鉴权",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node --env-file=.env --env-file-if-exists=.env.development index.js",
+    "start": "node --env-file=.env --env-file-if-exists=.env.production index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@alicloud/credentials": "^2.4.4",
+    "@alicloud/dypnsapi20170525": "^2.0.0",
+    "@alicloud/openapi-client": "^0.4.15",
+    "@alicloud/pop-core": "^1.8.0",
+    "@alicloud/tea-util": "^1.4.11",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "dotenv": "^18.0.10"
+  }
+}

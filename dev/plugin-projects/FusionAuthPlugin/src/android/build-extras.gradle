@@ -1,0 +1,41 @@
+// 为整个项目（根构建脚本）注入 Kotlin 插件的 classpath
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // 注入你需要的 Kotlin 编译器插件
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.4.0"
+    }
+}
+
+// 这样你的插件就可以用 Kotlin 编写，或者支持依赖 Kotlin 的三方 SDK 了
+buildscript {
+    def setFilter = { ext ->
+        ext.getAppPlugin = {
+            def appPlugin = project.plugins.findPlugin('com.android.application')
+            if (appPlugin == null) {
+                appPlugin = project.plugins.findPlugin('android')
+            }
+            return appPlugin
+        }
+    }
+    setFilter(ext)
+}
+
+if (project.plugins.findPlugin('com.android.application') || project.plugins.findPlugin('android')) {
+    apply plugin: 'kotlin-android'
+
+    // 如果你需要引入本地的 fileTree libs（作为双重保险，虽然 lib-file 已经够用）
+    dependencies {
+        implementation fileTree(dir: 'libs', include: ['*.aar'])
+    }
+
+    // 延迟配置 android 选项，避免 "Android tasks have already been created" 错误
+    android {
+        packagingOptions {
+            doNotStrip '**/*.so'
+        }
+    }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "com.example.app",
+  "displayName": "FusionAuthTest",
+  "version": "1.0.0",
+  "description": "A sample Apache Cordova application that responds to the deviceready event.",
+  "main": "index.js",
+  "scripts": {
+    "platform:android": "cordova platform add android@11.0.0",
+    "platform:ios": "cordova platform add ios@8.1.0",
+    "build:ios": "cordova build ios",
+    "build:android": "cordova build android",
+    "install:android": "adb install -r -g platforms/android/app/build/outputs/apk/debug/app-debug.apk",
+    "dev:android": "cordova run android",
+    "dev:ios": "cordova run ios",
+    "prepare:android": "cordova prepare android",
+    "rm:android": "cordova platform rm android",
+    "rm:ios": "cordova platform rm ios",
+    "sign:android": "node scripts/sign-android.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Apache Cordova Team",
+  "license": "Apache-2.0",
+  "cordova": {
+    "platforms": [
+      "android",
+      "ios"
+    ],
+    "plugins": {
+      "@sitorhy/cordova-plugin-aliyun-fusion-auth": {}
+    }
+  },
+  "devDependencies": {
+    "@sitorhy/cordova-plugin-aliyun-fusion-auth": "file:../plugin-projects/FusionAuthPlugin",
+    "cordova": "^13.0.0",
+    "cordova-android": "^11.0.0",
+    "cordova-ios": "^8.1.0"
+  }
+}

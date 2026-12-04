@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  授权页号码上方的品牌 logo。
+  SDK 1.2.15 的 setLogoImgDrawable/setLogoHidden 在弹窗（setDialogBottom(true)）模式下不再渲染，
+  改为通过 addAuthRegisterXmlConfig 注入本布局，位置完全由 paddingTop 控制。
+
+  根布局不设 clickable/focusable，保证触摸事件继续往下传给 SDK 的号码与按钮。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingTop="80dp"
+    android:clickable="false"
+    android:focusable="false">
+
+    <ImageView
+        android:id="@+id/fusion_auth_logo_iv"
+        android:layout_width="192dp"
+        android:layout_height="57.6dp"
+        android:contentDescription="logo"
+        android:scaleType="fitCenter"
+        android:src="@drawable/fusion_app_logo" />
+
+</LinearLayout>

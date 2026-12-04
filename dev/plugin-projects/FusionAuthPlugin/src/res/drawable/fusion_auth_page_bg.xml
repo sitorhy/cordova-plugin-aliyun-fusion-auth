@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  一键登录授权页背景。
+  由 FusionAuthPlugin.java 的 setPageBackgroundDrawable 引用，画在页面背景层，
+  不会遮挡号码、按钮、协议等子控件。
+
+  当前是占位渐变（白 -> 淡蓝，自上而下），效果接近参考图但没有底部波形纹理。
+
+  设计出图后，把整屏图（png / jpg / webp 均可）放到 src/res/drawable-nodpi/fusion_auth_page_bg_img.png，
+  再把本文件内容替换为下面这段即可。
+
+  注意：位图文件名不能和本 XML 同名（fusion_auth_page_bg），否则 AAPT 会报资源重复；
+  这里统一用 fusion_auth_page_bg_img。
+  gravity：fill = 整屏拉伸；fill_horizontal|bottom = 只横向拉伸、贴底（适合底部波纹图）。
+
+  <bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+      android:src="@drawable/fusion_auth_page_bg_img"
+      android:gravity="fill" />
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#FFFFFFFF"
+        android:centerColor="#FFF6F9FF"
+        android:endColor="#FFE4ECFF"
+        android:type="linear" />
+</shape>

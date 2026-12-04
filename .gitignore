@@ -1,0 +1,15 @@
+.idea/
+.DS_Store
+
+# 敏感文件
+*.keystore
+*.jks
+dev/server/.env
+dev/client/app-ids.local.json
+
+# 依赖
+node_modules/
+plugins/
+
+# 发布产物
+/dist/
