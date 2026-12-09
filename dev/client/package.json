@@ -13,6 +13,7 @@
     "dev:android": "cordova run android",
     "dev:ios": "cordova run ios",
     "prepare:android": "cordova prepare android",
+    "prepare:ios": "cordova prepare ios",
     "rm:android": "cordova platform rm android",
     "rm:ios": "cordova platform rm ios",
     "rm:plugin": "cordova plugin rm @sitorhy/cordova-plugin-aliyun-fusion-auth",
@@ -27,8 +28,8 @@
   "license": "Apache-2.0",
   "cordova": {
     "platforms": [
-      "ios",
-      "android"
+      "android",
+      "ios"
     ],
     "plugins": {
       "@sitorhy/cordova-plugin-aliyun-fusion-auth": {}

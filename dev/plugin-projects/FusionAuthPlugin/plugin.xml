@@ -105,7 +105,17 @@
         <!-- 授权页品牌 logo，与 Android 的 fusion_app_logo.png 同一张图 -->
         <resource-file src="src/ios/fusion_app_logo.png" />
 
-        <!-- 项目未使用 UMeng，故不引入 UMCommon/UMDevice；SDK 内部对友盟为运行期软调用（NSClassFromString），缺失不影响主流程。 -->
+        <!-- UMeng 统计：SDK 自带的静态 framework，默认引入（静态库，不能 embed）。
+             宿主 App 若已自行集成同版本 UMeng，需自行去重 -->
+        <!-- 用不上 UMeng 可自行注释掉 -->
+        <framework src="src/ios/SDK/framework/UMCommon.framework" custom="true" />
+        <framework src="src/ios/SDK/framework/UMDevice.framework" custom="true" />
+        <!-- UMCommon/UMDevice 依赖的系统库 -->
+        <framework src="SystemConfiguration.framework" />
+        <framework src="Security.framework" />
+        <framework src="CFNetwork.framework" />
+        <framework src="libz.tbd" />
+        <framework src="libsqlite3.tbd" />
 
         <!-- Build Settings: Other Linker Flags 增加 -ObjC -->
         <preference name="OTHER_LDFLAGS" default="-ObjC" />

@@ -39,7 +39,7 @@ static UIImage *FusionAuthBackgroundImage(void)
         CAGradientLayer *gradient = [CAGradientLayer layer];
         gradient.frame = CGRectMake(0, 0, size.width, size.height);
         gradient.colors = @[
-            (__bridge id)UIColorFromHex(0xFFFFFF).CGColor,
+            (__bridge id)UIColorFromHex(0xEFF3F2).CGColor,
             (__bridge id)UIColorFromHex(0xF6F9FF).CGColor,
             (__bridge id)UIColorFromHex(0xE4ECFF).CGColor
         ];
@@ -600,7 +600,10 @@ static UIImage *FusionAuthBackgroundImage(void)
     model.privacySufText = @"等协议";
     model.privacyOperatorPreText = @"";
     model.privacyOperatorSufText = @"";
-    model.privacyColors = @[UIColorFromHex(0x262626), UIColorFromHex(0x262626)];
+    // privacyColors = [非点击文案颜色, 点击文案颜色]；协议名（可点部分）用品牌蓝
+    model.privacyColors = @[UIColorFromHex(0x262626), UIColorFromHex(0x4152FF)];
+    // 运营商协议（中国移动认证服务条款）颜色优先级最高，显式给蓝，避免回退默认色
+    model.privacyOperatorColor = UIColorFromHex(0x4152FF);
     model.privacyFont = [UIFont systemFontOfSize:14];
 
     // CheckBox
