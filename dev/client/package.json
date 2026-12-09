@@ -15,6 +15,8 @@
     "prepare:android": "cordova prepare android",
     "rm:android": "cordova platform rm android",
     "rm:ios": "cordova platform rm ios",
+    "rm:plugin": "cordova plugin rm @sitorhy/cordova-plugin-aliyun-fusion-auth",
+    "add:plugin": "cordova plugin add file:../plugin-projects/FusionAuthPlugin",
     "sign:android": "node scripts/sign-android.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -25,7 +27,6 @@
   "license": "Apache-2.0",
   "cordova": {
     "platforms": [
-      "android",
       "ios"
     ],
     "plugins": {

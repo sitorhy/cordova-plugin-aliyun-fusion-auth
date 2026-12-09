@@ -1,7 +1,66 @@
 var exec = require('cordova/exec');
 
-exports.startFusionAuth = function (token, schemeCode, success, error) {
-    exec(success, error, 'FusionAuthPlugin', 'startFusionAuth', [token, schemeCode]);
+// 初始化超时兜底时长（毫秒）：首个回调（tokenAuthSuccess / authEvent 等）迟迟不来时主动报错，
+// 避免业务侧 loading 一直转圈。可在调用时传第 5 个参数自定义。
+var START_AUTH_TIMEOUT_MS = 30000;
+
+/**
+ * 启动融合认证。
+ * 原生会通过 success 多次回传事件（action 区分），因此超时只针对「初始化阶段」：
+ * 只要收到任意一次回调即视为初始化完成，之后的流程不再受超时约束。
+ *
+ * @param {string} token - 融合认证 token
+ * @param {string} schemeCode - 场景 ID
+ * @param {function} success - 事件回调，可能被多次调用
+ * @param {function} error - 失败回调，最多调用一次
+ * @param {number} [timeout] - 初始化超时时间（毫秒），默认 15000
+ */
+exports.startFusionAuth = function (token, schemeCode, success, error, timeout) {
+    var waitMs = typeof timeout === 'number' && timeout > 0 ? timeout : START_AUTH_TIMEOUT_MS;
+    var settled = false;
+    var timer = null;
+
+    function clearTimer() {
+        if (timer !== null) {
+            clearTimeout(timer);
+            timer = null;
+        }
+    }
+
+    function onSuccess(response) {
+        // 首个回调到达即说明 SDK 已初始化完成，撤掉兜底
+        settled = true;
+        clearTimer();
+        if (typeof success === 'function') {
+            success(response);
+        }
+    }
+
+    function onError(err) {
+        settled = true;
+        clearTimer();
+        if (typeof error === 'function') {
+            error(err);
+        }
+    }
+
+    timer = setTimeout(function () {
+        timer = null;
+        if (settled) {
+            return;
+        }
+        settled = true;
+        if (typeof error === 'function') {
+            error('初始化超时，请检查请求链路');
+        }
+    }, waitMs);
+
+    try {
+        exec(onSuccess, onError, 'FusionAuthPlugin', 'startFusionAuth', [token, schemeCode]);
+    } catch (e) {
+        // 桥接层直接抛异常时同样要撤掉兜底，避免重复回调
+        onError(e && e.message ? e.message : e);
+    }
 };
 
 /**

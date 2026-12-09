@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  认证页窗口动画资源。
+  FusionAuthPlugin.disableAuthWindowAnimation() 会按名字查找 style「FusionAuthNoWindowAnimation」，
+  再调用 Window.setWindowAnimations() 把 SDK 认证 Activity 自带的窗口动画置空；
+  否则弹窗模式拉起时整页会先从底部滑入，过程中先露出一条白底再上移。
+  注意：这里必须是 Window 动画样式（windowEnterAnimation / windowExitAnimation），
+  不能写成 Activity 的 activityOpen* 动画。
+-->
+<resources>
+    <style name="FusionAuthNoWindowAnimation" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
+</resources>
