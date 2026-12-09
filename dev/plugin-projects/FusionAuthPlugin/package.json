@@ -1,10 +1,18 @@
 {
   "name": "@sitorhy/cordova-plugin-aliyun-fusion-auth",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publishConfig": {
     "access": "public"
   },
   "description": "阿里云融合认证手机号一键登录",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sitorhy/cordova-plugin-aliyun-fusion-auth.git"
+  },
+  "homepage": "https://github.com/sitorhy/cordova-plugin-aliyun-fusion-auth#readme",
+  "bugs": {
+    "url": "https://github.com/sitorhy/cordova-plugin-aliyun-fusion-auth/issues"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

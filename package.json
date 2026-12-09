@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "build": "node build.js",
+    "build:sdk": "node update-sdk.js",
     "build:core": "npm run build -w @sitorhy/fusion-auth-core"
   }
 }

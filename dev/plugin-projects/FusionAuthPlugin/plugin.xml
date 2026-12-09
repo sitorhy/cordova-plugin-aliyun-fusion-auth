@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<plugin id="@sitorhy/cordova-plugin-aliyun-fusion-auth" version="1.0.0" xmlns="http://apache.org/cordova/ns/plugins/1.0"
+<plugin id="@sitorhy/cordova-plugin-aliyun-fusion-auth" version="1.0.1" xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android">
     <name>FusionAuthPlugin</name>
     <js-module name="FusionAuthPlugin" src="www/FusionAuthPlugin.js">
@@ -42,6 +42,7 @@
 
         </config-file>
 
+        <!-- fusionauth-1.2.15-online-release-mod.aar 隐藏了 "其他手机号登陆" 按钮 -->
         <lib-file src="src/android/libs/fusionauth-1.2.15-online-release-mod.aar" />
 
         <framework src="src/android/libs/umeng-asm" custom="true" />

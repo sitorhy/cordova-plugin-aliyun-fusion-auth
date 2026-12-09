@@ -37,6 +37,15 @@ execSync('npm run build -w @sitorhy/fusion-auth-core', {
 fs.cpSync(CORE_DIST, path.join(DIST_DIR, 'core'), { recursive: true });
 console.log('[build] 核心逻辑已输出到 dist/core/');
 
+// 使用说明：源文件在 core 子项目下，随打包复制到 dist 根
+const coreReadme = path.join(CORE_PKG, 'README.md');
+if (!fs.existsSync(coreReadme)) {
+  console.error(`[build] 缺少使用说明: ${coreReadme}`);
+  process.exit(1);
+}
+fs.cpSync(coreReadme, path.join(DIST_DIR, 'README.md'));
+console.log('[build] 使用说明已输出到 dist/README.md');
+
 // 编译框架入口库并复制产物（需在 core 之后：d.ts 生成依赖 core 的类型产物）
 const LIB_ENTRIES = [
   { workspace: 'vue2-api', target: 'vue2' },
@@ -100,4 +109,3 @@ console.log(`\n[build] ${pkg.name}@${pkg.version} -> dist/`);
 if (xmlVersion !== pkg.version) {
   console.warn(`[build] 警告: plugin.xml 版本(${xmlVersion}) 与 package.json 版本(${pkg.version}) 不一致`);
 }
-console.log('[build] 发布: cd dist && npm publish');
