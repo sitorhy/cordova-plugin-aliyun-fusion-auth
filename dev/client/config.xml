@@ -9,7 +9,7 @@
         Apache Cordova Team
     </author>
     <!-- 真机联调需要替换为局域网地址 -->
-    <content src="http://127.0.0.1:7114"/>
+    <content src="http://192.168.3.2:8002"/>
 
     <allow-navigation href="http://*/*"/>
     <allow-navigation href="https://*/*"/>
