@@ -1,6 +1,6 @@
 # cordova-plugin-aliyun-fusion-auth
 
-（Cordova）阿里云融合认证登录插件开发项目。
+（Cordova）阿里云融合认证/手机认证登录插件开发项目。
 
 ## 目录结构
 
@@ -11,7 +11,7 @@
 | `dev/client` | Cordova 客户端演示项目 |
 | `dev/web` | 网页端调试界面（Vue2 + Vite，端口 7114） |
 | `dev/plugin-projects/FusionAuthPlugin` | Cordova 插件源码项目（发布源） |
-| `dist/` | 构件产物，`cd dist` 后 `npm publish` 发布至 npm |
+| `dist/` | 构件产物，`cd dist` 后 `npm publish` 发布至 npm 或私有仓库|
 | `build.js` | 构件脚本 |
 
 ## 运行 dev 需补充的敏感文件与配置

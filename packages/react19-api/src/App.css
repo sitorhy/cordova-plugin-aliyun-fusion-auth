@@ -1,0 +1,78 @@
+.demo-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 20px;
+}
+
+.demo-env {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.demo-env__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.demo-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 320px;
+  padding: 14px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #4152ff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.demo-login-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.demo-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: demo-spin 0.8s linear infinite;
+}
+
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.demo-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  font-size: 14px;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.75);
+  border-radius: 6px;
+}
+
+.demo-result {
+  font-size: 14px;
+  color: #333;
+}
+
+.demo-result--error {
+  color: #d93025;
+}

@@ -365,7 +365,11 @@ export default class FusionAuthService<
 
   // 释放资源
   destroy() {
-    _instances.splice(_instances.indexOf(this), 1);
+    const index = _instances.indexOf(this);
+    // indexOf 为 -1 时若直接 splice 会误删末尾的其它实例
+    if (index !== -1) {
+      _instances.splice(index, 1);
+    }
   }
 
   /**
