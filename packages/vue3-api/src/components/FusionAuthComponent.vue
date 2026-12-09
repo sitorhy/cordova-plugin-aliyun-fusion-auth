@@ -1,24 +1,18 @@
 <script lang="ts">
+import type {
+  FetchTokenFn,
+  FusionAuthFailData,
+  FusionAuthState,
+  FusionAuthToastOptions,
+  VerifyTokenFn,
+} from "@sitorhy/fusion-auth-core";
+
 /** verifyToken 的默认返回结构；使用方返回其它结构时通过组件泛型 T 收窄即可 */
 export interface FusionAuthResult {
   phone: string;
 }
-</script>
 
-<script setup lang="ts" generic="T = FusionAuthResult">
-import { computed, onBeforeUnmount, ref } from "vue";
-import {
-  FusionAuthService,
-  DEFAULT_DIALOG_HEIGHT,
-  DEFAULT_SCENE_CODE,
-  type FetchTokenFn,
-  type FusionAuthFailData,
-  type FusionAuthState,
-  type FusionAuthToastOptions,
-  type VerifyTokenFn,
-} from "@sitorhy/fusion-auth-core";
-
-interface Props {
+export interface FusionAuthComponentProps<T = FusionAuthResult> {
   /** 一键登录场景码 */
   sceneCode?: string;
   /**
@@ -39,11 +33,26 @@ interface Props {
   verifyToken: VerifyTokenFn<T>;
   /** 一键登录 Dialog 高度（px） */
   dialogHeight?: number;
+  /** 服务就绪后的按钮文案 */
+  readyText?: string;
+  /** 服务就绪前的按钮文案 */
+  waitingText?: string;
 }
+</script>
 
-const props = withDefaults(defineProps<Props>(), {
+<script setup lang="ts" generic="T = FusionAuthResult">
+import { computed, onBeforeUnmount, ref } from "vue";
+import {
+  FusionAuthService,
+  DEFAULT_DIALOG_HEIGHT,
+  DEFAULT_SCENE_CODE,
+} from "@sitorhy/fusion-auth-core";
+
+const props = withDefaults(defineProps<FusionAuthComponentProps<T>>(), {
   sceneCode: DEFAULT_SCENE_CODE,
   dialogHeight: DEFAULT_DIALOG_HEIGHT,
+  readyText: "本机号码一键登录",
+  waitingText: "服务准备中...",
 });
 
 const emit = defineEmits<{
@@ -60,10 +69,9 @@ const emit = defineEmits<{
 
 const isLoading = ref(false);
 const isReady = ref(false);
-const userInfo = ref<T | null>(null);
 
 const loadingText = computed(() =>
-  isReady.value ? "本机号码一键登录" : "服务准备中..."
+  isReady.value ? props.readyText : props.waitingText
 );
 
 const disabled = computed(() => !isReady.value || isLoading.value);
@@ -81,7 +89,7 @@ const service = new FusionAuthService<T, FusionAuthState>({
     isReady.value = state.isReady;
   },
   onLoginSuccess: (result) => {
-    userInfo.value = result;
+    // 结果不在组件内存储，宿主项目通过事件自行管理
     emit("login-success", result);
   },
   onLoginError: (data) => {
@@ -112,6 +120,5 @@ onBeforeUnmount(() => {
     :loading-text="loadingText"
     :disabled="disabled"
     :onClick="onClick"
-    :user-info="userInfo"
   />
 </template>

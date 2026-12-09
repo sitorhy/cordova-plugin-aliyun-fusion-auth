@@ -15,8 +15,10 @@ export interface FusionAuthResult {
   phone: string;
 }
 
-/** 传给 children 渲染函数的状态与回调，对应 Vue3 版的作用域插槽 */
-export interface FusionAuthRenderProps<T = FusionAuthResult> {
+/**
+ * 传给 children 渲染函数的状态与回调，对应 Vue3 版的作用域插槽
+ */
+export interface FusionAuthRenderProps {
   /** 是否处于认证流程中 */
   loading: boolean;
   /** 按钮文案（就绪前后不同） */
@@ -25,8 +27,6 @@ export interface FusionAuthRenderProps<T = FusionAuthResult> {
   disabled: boolean;
   /** 拉起一键登录，绑定到任意按钮的 onClick 上 */
   onClick: () => void;
-  /** 登录成功后的 verifyToken 返回结果，未登录时为 null */
-  userInfo: T | null;
 }
 
 export interface FusionAuthComponentProps<T = FusionAuthResult> {
@@ -48,6 +48,10 @@ export interface FusionAuthComponentProps<T = FusionAuthResult> {
   verifyToken: VerifyTokenFn<T>;
   /** 一键登录 Dialog 高度（px） */
   dialogHeight?: number;
+  /** 服务就绪后的按钮文案 */
+  readyText?: string;
+  /** 服务就绪前的按钮文案 */
+  waitingText?: string;
   /** 登录成功回调，参数为 verifyToken 的返回结果 */
   onLoginSuccess?: (result: T) => void;
   /** 登录失败回调，参数为原生 verifyFailed 返回的数据 */
@@ -58,7 +62,7 @@ export interface FusionAuthComponentProps<T = FusionAuthResult> {
    */
   onToast?: (options: FusionAuthToastOptions) => void;
   /** 渲染函数：拿到状态自行绘制按钮等 UI；本组件不含任何样式 */
-  children: (state: FusionAuthRenderProps<T>) => ReactNode;
+  children: (state: FusionAuthRenderProps) => ReactNode;
 }
 
 /**
@@ -71,7 +75,6 @@ export default function FusionAuthComponent<T = FusionAuthResult>(
 ) {
   const [isLoading, setIsLoading] = useState(false);
   const [isReady, setIsReady] = useState(false);
-  const [userInfo, setUserInfo] = useState<T | null>(null);
 
   // 服务回调、构造参数都从 ref 读最新 props，
   // 使用方每次渲染传新函数（行内箭头函数）也不会拿到过期闭包
@@ -104,7 +107,7 @@ export default function FusionAuthComponent<T = FusionAuthResult>(
         setIsReady(state.isReady);
       },
       onLoginSuccess: (result) => {
-        setUserInfo(result);
+        // 结果不在组件内存储，宿主项目通过回调自行管理
         propsRef.current.onLoginSuccess?.(result);
       },
       onLoginError: (data) => {
@@ -122,7 +125,9 @@ export default function FusionAuthComponent<T = FusionAuthResult>(
     };
   }, []);
 
-  const loadingText = isReady ? "本机号码一键登录" : "服务准备中...";
+  const loadingText = isReady
+    ? props.readyText ?? "本机号码一键登录"
+    : props.waitingText ?? "服务准备中...";
   const disabled = !isReady || isLoading;
 
   function onClick() {
@@ -136,7 +141,6 @@ export default function FusionAuthComponent<T = FusionAuthResult>(
         loadingText,
         disabled,
         onClick,
-        userInfo,
       })}
     </>
   );
