@@ -17,6 +17,9 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ["vue", "@sitorhy/fusion-auth-core"],
+      // vue2-api 未标 "type":"module"，vite3 默认输出 .mjs；
+      // 统一为 index.js，保证无 exports 的老解析链路（webpack/TS node10）也能命中
+      output: { entryFileNames: "index.js" },
     },
   },
 });

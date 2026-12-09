@@ -2,12 +2,12 @@
   "name": "vue2-api",
   "private": true,
   "version": "0.0.0",
-  "module": "./dist-lib/index.mjs",
+  "module": "./dist-lib/index.js",
   "types": "./dist-lib/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist-lib/index.d.ts",
-      "import": "./dist-lib/index.mjs"
+      "import": "./dist-lib/index.js"
     }
   },
   "scripts": {

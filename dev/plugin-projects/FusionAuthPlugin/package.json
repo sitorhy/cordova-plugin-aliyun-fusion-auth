@@ -5,10 +5,31 @@
     "access": "public"
   },
   "description": "阿里云融合认证手机号一键登录",
-  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "sitorhy",
-  "license": "ISC"
+  "license": "ISC",
+  "exports": {
+    "./vue2": {
+      "types": "./vue2/index.d.ts",
+      "import": "./vue2/index.js",
+      "default": "./vue2/index.js"
+    },
+    "./vue3": {
+      "types": "./vue3/index.d.ts",
+      "import": "./vue3/index.js",
+      "default": "./vue3/index.js"
+    },
+    "./react": {
+      "types": "./react/index.d.ts",
+      "import": "./react/index.js",
+      "default": "./react/index.js"
+    },
+    "./core": {
+      "types": "./core/index.d.ts",
+      "import": "./core/index.js",
+      "default": "./core/index.js"
+    }
+  }
 }
