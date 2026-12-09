@@ -4,11 +4,11 @@
   "publishConfig": {
     "access": "public"
   },
-  "description": "Cordova plugin for Aliyun Fusion Auth (一键登录/号码认证)",
+  "description": "阿里云融合认证手机号一键登录",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "author": "",
+  "author": "sitorhy",
   "license": "ISC"
 }

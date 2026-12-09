@@ -1,6 +1,7 @@
 /********* FusionAuthPlugin.m Cordova Plugin Implementation *******/
 
 #import <Cordova/CDV.h>
+#import <QuartzCore/QuartzCore.h>
 #import <AlicomFusionAuth/AlicomFusionAuthHandler.h>
 #import <AlicomFusionAuth/AlicomFusionAuthToken.h>
 #import <AlicomFusionAuth/AlicomFusionNumberAuthModel.h>
@@ -23,6 +24,32 @@ static UIImage *FusionCapsuleButtonImage(UIColor *color, CGFloat height)
     return [image resizableImageWithCapInsets:UIEdgeInsetsMake(height / 2.0, height / 2.0, height / 2.0, height / 2.0)];
 }
 
+/**
+ * 生成授权页浅蓝渐变背景，颜色与 Android 的 fusion_auth_page_bg.xml 保持一致
+ * （angle=270，自上而下：#FFFFFF → #F6F9FF(50%) → #E4ECFF）。
+ * SDK 只提供 backgroundImage，没有渐变属性，这里渲染成位图再交给 SDK。
+ */
+static UIImage *FusionAuthBackgroundImage(void)
+{
+    // 宽度取 1pt 即可：渐变只沿纵向变化，横向交给 UIViewContentModeScaleToFill 拉伸，
+    // 位图内存只有几十 KB（按屏宽生成会到 10MB 级）。
+    CGSize size = CGSizeMake(1.0, [UIScreen mainScreen].bounds.size.height);
+    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:size];
+    return [renderer imageWithActions:^(UIGraphicsImageRendererContext *context) {
+        CAGradientLayer *gradient = [CAGradientLayer layer];
+        gradient.frame = CGRectMake(0, 0, size.width, size.height);
+        gradient.colors = @[
+            (__bridge id)UIColorFromHex(0xFFFFFF).CGColor,
+            (__bridge id)UIColorFromHex(0xF6F9FF).CGColor,
+            (__bridge id)UIColorFromHex(0xE4ECFF).CGColor
+        ];
+        gradient.locations = @[@0.0, @0.5, @1.0];
+        gradient.startPoint = CGPointMake(0.5, 0.0);
+        gradient.endPoint = CGPointMake(0.5, 1.0);
+        [gradient renderInContext:context.CGContext];
+    }];
+}
+
 @interface FusionAuthPlugin : CDVPlugin <AlicomFusionAuthDelegate, AlicomFusionAuthUIDelegate> {
     NSString *_callbackId;          // 保持长连接的 callbackId，对应 Android 的 mCallbackContext
     NSString *_currentToken;        // 当前 token
@@ -39,7 +66,6 @@ static UIImage *FusionCapsuleButtonImage(UIColor *color, CGFloat height)
 - (void)continueSceneWorkflow:(CDVInvokedUrlCommand*)command;
 - (void)stopSceneWorkflow:(CDVInvokedUrlCommand*)command;
 - (void)setDialogHeight:(CDVInvokedUrlCommand*)command;
-- (void)checkProxyStatus:(CDVInvokedUrlCommand*)command;
 - (void)updateFusionToken:(CDVInvokedUrlCommand*)command;
 - (void)setHideOtherLogin:(CDVInvokedUrlCommand*)command;
 @end
@@ -225,24 +251,6 @@ static UIImage *FusionCapsuleButtonImage(UIColor *color, CGFloat height)
         return YES;
     }
     return [value boolValue];
-}
-
-/**
- * 检查代理状态（占位实现）。
- * 阿里云融合认证 SDK 会在内部自行检测并处理网络代理，前端也未消费本方法返回值，
- * 此处仅返回与 Android 端结构一致的占位数据，避免 selector 未实现导致的异常。
- */
-- (void)checkProxyStatus:(CDVInvokedUrlCommand*)command
-{
-    NSLog(@"[FusionAuthPlugin] checkProxyStatus（占位实现，SDK 内部自行检测代理）");
-    NSDictionary* result = @{
-        @"isUsingProxy": @NO,
-        @"proxies": @[],
-        @"proxyCount": @0
-    };
-    CDVPluginResult* pluginResult = [CDVPluginResult resultWithStatus:CDVCommandStatus_OK
-                                                   messageAsDictionary:result];
-    [self.commandDelegate sendPluginResult:pluginResult callbackId:command.callbackId];
 }
 
 #pragma mark - Helper Methods
@@ -600,8 +608,11 @@ static UIImage *FusionCapsuleButtonImage(UIColor *color, CGFloat height)
     model.checkBoxIsChecked = NO;
     model.checkBoxWH = 21;
 
-    // Background
-    model.backgroundColor = UIColorFromHex(0xEFF3F2);
+    // Background：浅蓝渐变，对齐 Android 的 fusion_auth_page_bg.xml；
+    // 纯色改成渐变末色兜底，圆角裁切或图片异常时不会露出旧灰绿
+    model.backgroundColor = UIColorFromHex(0xE4ECFF);
+    model.backgroundImage = FusionAuthBackgroundImage();
+    model.backgroundImageContentMode = UIViewContentModeScaleToFill;
 
     // --- 二次弹窗设置，对应 Android setPrivacyAlert... 系列方法 ---
     model.privacyAlertIsNeedShow = YES;

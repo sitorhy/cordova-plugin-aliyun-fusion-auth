@@ -44,8 +44,6 @@
           <span class="drawer-item-text">{{ item.label }}</span>
         </div>
       </div>
-
-      <div class="drawer-footer">阿里云融合认证 · v0.0.0</div>
     </van-popup>
 
     <!-- 切换认证链路模态框 -->
@@ -74,7 +72,7 @@
         <!-- 使用默认插槽自定义布局，从作用域插槽拿到状态与点击回调 -->
         <template #default="{ loading, loadingText, disabled, onClick }">
           <van-button
-            type="success"
+            type="primary"
             block
             round
             :loading="loading"
@@ -103,7 +101,7 @@ const drawerVisible = ref(false);
 const drawerStyle = {
   width: "76%",
   maxWidth: "280px",
-  height: "100%",
+  height: "100%"
 };
 
 const activeMenu = ref("home");
@@ -111,7 +109,7 @@ const menuItems = [
   { key: "home", label: "首页", icon: "home-o" },
   { key: "env", label: "测试环境", icon: "setting-o" },
   { key: "refresh", label: "刷新", icon: "replay" },
-  { key: "about", label: "关于", icon: "info-o" },
+  { key: "about", label: "关于", icon: "info-o" }
 ];
 
 const envDialogVisible = ref(false);
@@ -130,7 +128,7 @@ const handleMenuClick = (item) => {
   } else if (item.key === "about") {
     Dialog.alert({
       title: "关于",
-      message: "阿里云融合认证 Cordova 插件测试项目",
+      message: "阿里云融合认证 Cordova 插件测试项目"
     });
   }
 };
@@ -162,7 +160,9 @@ const fetchFusionToken = async (force = false) => {
 
     const record = writeTokenCache(token, TOKEN_EXPIRES_IN);
     console.log(
-      `融合认证 Token 已缓存，有效至 ${new Date(record.expiresAt).toLocaleString()}`
+      `融合认证 Token 已缓存，有效至 ${new Date(
+        record.expiresAt
+      ).toLocaleString()}`
     );
 
     return token;
@@ -176,6 +176,7 @@ const verifyToken = async (token) => {
   try {
     const service = Service.authService;
     const res = await service.verifyToken(token);
+    console.log("完整的mock用户信息", res);
     return res.data?.result?.userInfo?.phone;
   } catch (error) {
     console.error("验证融合认证 Token 失败:", error);
@@ -183,7 +184,8 @@ const verifyToken = async (token) => {
   }
 };
 
-onBeforeMount(() => {  document.addEventListener(
+onBeforeMount(() => {
+  document.addEventListener(
     "deviceready",
     () => {
       console.log("deviceready");
@@ -207,7 +209,7 @@ const handleLoginSuccess = (result) => {
   console.log("登录成功:", result);
   Dialog.alert({
     title: "验证成功",
-    message: `${result}`,
+    message: `${result}`
   });
 };
 
@@ -310,13 +312,6 @@ const handleLoginError = (error) => {
   color: #009688;
   font-weight: 600;
   background-color: rgba(0, 150, 136, 0.08);
-}
-
-.drawer-footer {
-  padding: 16px 20px;
-  font-size: 12px;
-  color: #969799;
-  border-top: 1px solid #f2f3f5;
 }
 
 /* 内容区 */

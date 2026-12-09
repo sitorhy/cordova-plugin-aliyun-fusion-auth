@@ -96,11 +96,6 @@ exports.stopSceneWorkflow = function (sceneCode, success, error) {
     exec(success, error, 'FusionAuthPlugin', 'stopSceneWorkflow', [ sceneCode ]);
 }
 
-// 检查终端是否使用网络代理
-exports.checkProxyStatus = function (success, error) {
-    exec(success, error, 'FusionAuthPlugin', 'checkProxyStatus', []);
-}
-
 /**
  * 设置一键登录Dialog的高度
  * @param {number} height - Dialog高度（像素），必须大于0

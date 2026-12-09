@@ -26,6 +26,7 @@ const cordovaPlugin = (): Plugin => {
   );
 
   // 根据 User-Agent 判断是否为 iOS 设备
+  // 如果是 Windows PC 浏览器且模拟为 iPhone 设备也会命中该链路，改为 Pixel 9 即可切回 android 链路
   const isIOSDevice = (userAgent: string): boolean => {
     return /iPhone|iPad|iPod/i.test(userAgent);
   };
@@ -96,7 +97,7 @@ const cordovaPlugin = (): Plugin => {
         // 对于其他请求，继续执行下一个中间件
         next();
       });
-    },
+    }
   };
 };
 
@@ -109,23 +110,23 @@ export default defineConfig({
     vue2Jsx(),
     legacy({
       targets: ["ie >= 11"],
-      additionalLegacyPolyfills: ["regenerator-runtime/runtime"],
+      additionalLegacyPolyfills: ["regenerator-runtime/runtime"]
     }),
     // 添加 Cordova 插件
-    cordovaPlugin(),
+    cordovaPlugin()
   ],
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
+      "@": fileURLToPath(new URL("./src", import.meta.url))
+    }
   },
   build: {
     // 产物直接输出到 Cordova 工程的 www 目录，供 cordova build 打包
     outDir: path.resolve(__dirname, "../client/www"),
-    emptyOutDir: true,
+    emptyOutDir: true
   },
   server: {
     port: 7114,
-    host: "0.0.0.0",
-  },
+    host: "0.0.0.0"
+  }
 });

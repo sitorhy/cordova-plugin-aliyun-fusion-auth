@@ -3,23 +3,29 @@ import { PlatformUtils } from "@/utils/platform";
 // 融合认证 Token 的本地缓存，按平台隔离，避免切换认证链路后复用旧 token。
 // 除了 expiresAt 还记录 issuedAt：FusionAuthComponent 需要据此判断 token 的实际
 // 年龄（该判断不能依赖组件内存状态，否则页面刷新后年龄会从 0 重新计算）。
+
 const CACHE_PREFIX = "fusionAuthToken:";
 
-const getCacheKey = () => CACHE_PREFIX + PlatformUtils.get();
+export interface TokenCacheRecord {
+  token: string;
+  issuedAt: number;
+  expiresAt: number;
+}
+
+const getCacheKey = (): string => CACHE_PREFIX + PlatformUtils.get();
 
 /**
  * 读取当前平台的 Token 缓存。
  * 已过期（超过 expiresAt）或数据损坏时返回 null 并清理，调用方按无缓存处理。
- * @returns {{ token: string, issuedAt: number, expiresAt: number } | null}
  */
-export function readTokenCache() {
+export function readTokenCache(): TokenCacheRecord | null {
   const key = getCacheKey();
   try {
     const raw = localStorage.getItem(key);
     if (!raw) {
       return null;
     }
-    const record = JSON.parse(raw);
+    const record: TokenCacheRecord = JSON.parse(raw);
     if (record.token && Date.now() < record.expiresAt) {
       return record;
     }
@@ -33,13 +39,13 @@ export function readTokenCache() {
 
 /**
  * 写入 Token 缓存。
- * @param {string} token 后端返回的融合认证 Token
- * @param {number} ttlSeconds Token 有效期（秒），必须与后端申请 Token 时
+ * @param token 后端返回的融合认证 Token
+ * @param ttlSeconds Token 有效期（秒），必须与后端申请 Token 时
  *   提交给阿里云的 DurationSeconds 一致
  */
-export function writeTokenCache(token, ttlSeconds) {
+export function writeTokenCache(token: string, ttlSeconds: number): TokenCacheRecord {
   const issuedAt = Date.now();
-  const record = {
+  const record: TokenCacheRecord = {
     token,
     issuedAt,
     expiresAt: issuedAt + ttlSeconds * 1000,

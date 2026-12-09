@@ -183,74 +183,6 @@ public class FusionAuthPlugin extends CordovaPlugin {
         });
     }
 
-    private void checkProxyStatus(CallbackContext callbackContext) {
-        try {
-            JSONObject proxyInfo = new JSONObject();
-
-            // 获取系统代理属性
-            String httpHost = System.getProperty("http.proxyHost");
-            String httpPort = System.getProperty("http.proxyPort");
-            String httpsHost = System.getProperty("https.proxyHost");
-            String httpsPort = System.getProperty("https.proxyPort");
-
-            boolean isUsingProxy = false;
-            JSONArray proxies = new JSONArray();
-
-            // 检查 HTTP 代理
-            if (httpHost != null && !httpHost.isEmpty()) {
-                isUsingProxy = true;
-                JSONObject httpProxy = new JSONObject();
-                httpProxy.put("type", "http");
-                httpProxy.put("host", httpHost);
-                httpProxy.put("port", httpPort != null ? httpPort : "80");
-                proxies.put(httpProxy);
-            }
-
-            // 检查 HTTPS 代理
-            if (httpsHost != null && !httpsHost.isEmpty()) {
-                isUsingProxy = true;
-                JSONObject httpsProxy = new JSONObject();
-                httpsProxy.put("type", "https");
-                httpsProxy.put("host", httpsHost);
-                httpsProxy.put("port", httpsPort != null ? httpsPort : "443");
-                proxies.put(httpsProxy);
-            }
-
-            // 如果没有检测到系统属性代理，尝试通过其他方式检测
-            if (!isUsingProxy) {
-                // 检查网络连接的代理设置（Android 系统）
-                Context context = this.cordova.getActivity().getApplicationContext();
-                android.net.ConnectivityManager connectivityManager =
-                        (android.net.ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
-
-                if (connectivityManager != null) {
-                    android.net.NetworkInfo networkInfo = connectivityManager.getActiveNetworkInfo();
-                    if (networkInfo != null && networkInfo.isConnected()) {
-                        // 某些代理可能不会反映在系统属性中
-                        // 这里可以根据需要添加更深入的检测逻辑
-                        Log.d(TAG, "网络连接正常，未检测到代理设置");
-                    }
-                }
-            }
-
-            proxyInfo.put("isUsingProxy", isUsingProxy);
-            proxyInfo.put("proxies", proxies);
-            proxyInfo.put("proxyCount", proxies.length());
-
-            if (isUsingProxy) {
-                Log.d(TAG, "检测到代理: " + proxyInfo.toString());
-            } else {
-                Log.d(TAG, "未检测到代理");
-            }
-
-            callbackContext.success(proxyInfo);
-
-        } catch (Exception e) {
-            Log.e(TAG, "检查代理状态失败", e);
-            callbackContext.error("检查代理状态失败: " + e.getMessage());
-        }
-    }
-
     @Override
     public boolean execute(String action, JSONArray args, CallbackContext callbackContext) throws JSONException {
         try {
@@ -286,9 +218,6 @@ public class FusionAuthPlugin extends CordovaPlugin {
             } else if (action.equals("stopSceneWorkflow")) {
                 String code = args.getString(0);
                 this.stopSceneWorkflow(code, callbackContext);
-                return true;
-            } else if (action.equals("checkProxyStatus")) {
-                this.checkProxyStatus(callbackContext);
                 return true;
             } else if (action.equals("setDialogHeight")) {
                 int height = args.getInt(0);

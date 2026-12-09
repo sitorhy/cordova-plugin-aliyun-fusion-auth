@@ -32,5 +32,9 @@
         <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest/application">
             <application android:theme="@style/Theme.AppCompat.NoActionBar"/>
         </edit-config>
+
+        <!-- 覆盖插件的Logo图片 -->
+        <resource-file src="res/android/fusion_app_logo.png"
+                       target="app/src/main/res/drawable-nodpi/fusion_app_logo.png"/>
     </platform>
 </widget>
