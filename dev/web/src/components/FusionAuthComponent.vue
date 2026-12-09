@@ -27,13 +27,14 @@
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
 import { Toast } from "vant";
-import FusionAuthService, {
+import {
+  FusionAuthService,
   DEFAULT_DIALOG_HEIGHT,
   DEFAULT_SCENE_CODE,
   type FetchTokenFn,
   type FusionAuthState,
   type VerifyTokenFn,
-} from "@/components/FusionAuthService";
+} from "@sitorhy/fusion-auth-core";
 
 /** verifyToken 的默认返回结构；使用方返回其它结构时替换该泛型即可 */
 export interface FusionAuthResult {

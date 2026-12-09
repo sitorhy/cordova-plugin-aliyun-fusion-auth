@@ -8,7 +8,7 @@ import eruda from "eruda";
 
 import "./assets/main.css";
 import "vant/lib/index.css";
-import { PlatformUtils } from "./utils/platform";
+import { PlatformUtils } from "@sitorhy/fusion-auth-core";
 
 eruda.init();
 

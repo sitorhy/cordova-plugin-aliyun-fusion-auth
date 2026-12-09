@@ -4,7 +4,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@sitorhy/fusion-auth-core": ["../../packages/core/src/index.ts"]
     },
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,

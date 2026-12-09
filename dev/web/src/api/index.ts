@@ -8,7 +8,7 @@ import {
   Service,
 } from "axios-annotations";
 import { v4 as uuidv4 } from "uuid";
-import { PlatformUtils } from "@/utils/platform";
+import { PlatformUtils } from "@sitorhy/fusion-auth-core";
 
 const config = new Config({
   protocol: import.meta.env.VITE_API_PROTOCOL,

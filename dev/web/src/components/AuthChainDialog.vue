@@ -14,7 +14,7 @@
 
 <script setup>
 import { computed, ref, watch } from "vue";
-import { PlatformUtils } from "@/utils/platform";
+import { PlatformUtils } from "@sitorhy/fusion-auth-core";
 
 const props = defineProps({
   visible: {

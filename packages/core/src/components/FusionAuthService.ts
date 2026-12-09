@@ -1,7 +1,7 @@
 /**
  * 融合认证服务
  */
-import { readTokenCache } from "@/utils/fusionTokenCache";
+import { readTokenCache } from "../utils/fusionTokenCache";
 
 /** 原生桥接回调的通用类型，兼容无参与带参回调 */
 type CordovaCallback = (...args: any[]) => void;

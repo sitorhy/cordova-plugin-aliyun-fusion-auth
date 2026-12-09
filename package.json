@@ -1,0 +1,14 @@
+{
+  "name": "cordova-plugin-aliyun-fusion-auth",
+  "private": true,
+  "version": "1.0.0",
+  "description": "阿里云融合认证 monorepo：core / 各框架实现 / Cordova 插件",
+  "workspaces": [
+    "packages/*",
+    "dev/web"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "build:core": "npm run build -w @sitorhy/fusion-auth-core"
+  }
+}

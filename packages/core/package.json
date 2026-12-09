@@ -1,0 +1,17 @@
+{
+  "name": "@sitorhy/fusion-auth-core",
+  "version": "1.0.0",
+  "description": "阿里云融合认证核心逻辑（框架无关），依赖注入 fetchToken / verifyToken / 回调",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  },
+  "license": "ISC"
+}

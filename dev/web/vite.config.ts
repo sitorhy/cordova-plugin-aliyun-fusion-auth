@@ -117,7 +117,11 @@ export default defineConfig({
   ],
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url))
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      // monorepo 内直接指向 core 源码，开发时无需等待 core 编译
+      "@sitorhy/fusion-auth-core": fileURLToPath(
+        new URL("../../packages/core/src/index.ts", import.meta.url)
+      )
     }
   },
   build: {

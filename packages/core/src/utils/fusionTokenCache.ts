@@ -1,4 +1,4 @@
-import { PlatformUtils } from "@/utils/platform";
+import { PlatformUtils } from "./platform";
 
 // 融合认证 Token 的本地缓存，按平台隔离，避免切换认证链路后复用旧 token。
 // 除了 expiresAt 还记录 issuedAt：FusionAuthComponent 需要据此判断 token 的实际

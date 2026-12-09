@@ -93,8 +93,7 @@ import { onBeforeMount, ref } from "vue";
 import FusionAuthComponent from "@/components/FusionAuthComponent.vue";
 import AuthChainDialog from "@/components/AuthChainDialog.vue";
 import Service from "@/components/Service";
-import { PlatformUtils } from "@/utils/platform";
-import { readTokenCache, writeTokenCache } from "@/utils/fusionTokenCache";
+import { PlatformUtils, readTokenCache, writeTokenCache } from "@sitorhy/fusion-auth-core";
 import { Dialog, Toast } from "vant";
 
 const drawerVisible = ref(false);
